@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FluxLauncher</title>
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="mark">F<span>.</span></div>
+    <div class="rail-label">FLUX<br>LAUNCHER</div>
+    <div class="rail-bottom"><span class="rail-dot"></span><span>JAVA</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span>WORKSPACE</span><b>/</b> GAME CENTER</div>
+      <div class="account-chip"><span class="status-dot"></span><span id="account">Аккаунт не подключён</span></div>
+    </header>
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="overline"><span class="overline-line"></span> YOUR WORLD STARTS HERE</div>
+        <h1>Время играть<span>.</span></h1>
+        <p>Одна кнопка до нового мира. Выбирай версию, настраивай запуск и возвращайся в игру.</p>
+      </div>
+      <div class="orb" aria-hidden="true"><div class="orb-ring"></div><div class="orb-core">F</div><div class="orb-caption">MINECRAFT<br>JAVA EDITION</div></div>
+    </section>
+    <section class="workspace">
+      <div class="section-head"><div><span class="step">01</span><h2>Игровая версия</h2></div><span class="muted" id="version-count">ЗАГРУЗКА СПИСКА</span></div>
+      <div class="version-controls">
+        <label class="searchbox"><span>⌕</span><input id="search" placeholder="Найти версию, например 1.20.1"></label>
+        <label class="select-wrap"><span>ВЕРСИЯ</span><select id="version"></select></label>
+      </div>
+      <div class="section-head settings-head"><div><span class="step">02</span><h2>Настройки запуска</h2></div><span class="muted">МОЖНО ИЗМЕНИТЬ ПОЗЖЕ</span></div>
+      <div class="settings-grid">
+        <label class="setting-card"><span class="setting-name">Оперативная память</span><select id="ram"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>12</option><option>16</option></select><small>ГБ выделено игре</small></label>
+        <label class="setting-card"><span class="setting-name">Размер окна</span><select id="resolution"><option value="1280x720" selected>1280 × 720</option><option value="1600x900">1600 × 900</option><option value="1920x1080">1920 × 1080</option></select><small>Разрешение Minecraft</small></label>
+      </div>
+      <div class="launch-row">
+        <div class="auth-block"><button id="login" class="auth-button">Подключить аккаунт</button><button id="logout" class="logout-button" hidden>Выйти</button><p id="auth-note">Нужен аккаунт Minecraft: Java Edition. Вход сохраняется на этом ПК.</p></div>
+        <button id="play" class="play-button" disabled><span>▶</span> ИГРАТЬ</button>
+      </div>
+      <div class="server-note"><span class="note-icon">i</span><p>Одиночная игра работает локально. На серверы можно заходить в зависимости от их настроек: серверы с отключённой проверкой аккаунта могут принимать игроков без проверки лицензии, а серверы с online-mode требуют официальный аккаунт.</p></div>
+    </section>
+    <section class="console">
+      <div class="console-top"><div><span class="console-led"></span> LIVE CONSOLE</div><span id="state">ОЖИДАНИЕ</span></div>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+      <div id="logs">FluxLauncher запущен. Загружаю каталог Minecraft...</div>
+    </section>
+    <footer><span>FLUXLAUNCHER <b>0.3.0</b></span><button id="official">Официальный сайт Minecraft ↗</button></footer>
+  </main>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>

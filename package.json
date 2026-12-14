@@ -1,6 +1,6 @@
 {
   "name": "fluxlauncher",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "FluxLauncher - Minecraft Java launcher",
   "main": "src/main.js",
   "author": "FluxLauncher",

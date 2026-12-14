@@ -1,23 +1,21 @@
-FLUXLAUNCHER 0.2.0
+FLUXLAUNCHER 0.3.0
 
-This build is designed for Minecraft Java Edition accounts that own the game.
-It uses Microsoft authentication through minecraft-launcher-core and downloads
-official game version files from Mojang services when a selected version is
-launched for the first time.
+В этой сборке обновлены интерфейс, каталог версий, сохранение авторизации
+в зашифрованном хранилище Windows, обработка типов release/snapshot и выбор
+версии Java по версии Minecraft.
 
-BUILD ON WINDOWS:
-1. Install Node.js 22 LTS.
-2. Open this folder in PowerShell.
-3. Run: npm install
-4. Run: npm start
+Установка обновления в GitHub:
+1. Распакуй архив.
+2. Открой репозиторий wwsteam12121/FluxLauncher.
+3. Замени папку src и package.json файлами из архива.
+4. Замени .github/workflows/build-windows.yml.
+5. Нажми Commit changes.
+6. Открой Actions и скачай новый артефакт после зелёной сборки.
 
-BUILD INSTALLER:
-npm run dist
-
-IMPORTANT:
-- A Microsoft account with Minecraft: Java Edition entitlement is required.
-- This project does not bypass Microsoft authentication or game ownership.
-- The first launch downloads game assets and may take several minutes.
-- Java installation and Microsoft authentication depend on the upstream
-  minecraft-launcher-core library and have not been runtime-tested here.
-- If login or launch fails, copy the complete error from the launch log.
+Важно:
+- Для запуска используется официальная авторизация Minecraft: Java Edition.
+- Сохранённая авторизация шифруется средствами Windows.
+- Серверы сами определяют, требуют ли они online-mode. Лаунчер не подменяет
+  аккаунт и не обходит серверную проверку.
+- Это пока не проверенная на твоём ПК сборка. Сначала проверь сборку GitHub
+  Actions, затем тестируй запуск. Если появится ошибка, пришли текст журнала.
