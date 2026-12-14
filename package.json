@@ -1,6 +1,6 @@
 {
   "name": "fluxlauncher",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "FluxLauncher - Minecraft Java launcher",
   "main": "src/main.js",
   "author": "FluxLauncher",
@@ -19,8 +19,13 @@
   "build": {
     "appId": "com.fluxlauncher.app",
     "productName": "FluxLauncher",
-    "directories": { "output": "release" },
-    "files": ["src/**/*", "package.json"],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
     "win": {
       "target": "nsis",
       "artifactName": "FluxLauncher-Setup-${version}.${ext}"
