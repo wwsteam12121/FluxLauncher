@@ -1,85 +1,64 @@
 const $ = id => document.getElementById(id);
-let settings = null;
-let versionData = null;
-
-function toast(message) {
-  const el = $('toast');
-  el.textContent = message;
-  el.classList.add('show');
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => el.classList.remove('show'), 2600);
+let versions = [];
+let logged = false;
+function log(message) {
+  const box = $("logs");
+  const line = document.createElement("div");
+  line.textContent = `[${new Date().toLocaleTimeString()}] ${String(message)}`;
+  box.appendChild(line); box.scrollTop = box.scrollHeight;
 }
-
-function navigate(page) {
-  document.querySelectorAll('.page').forEach(el => el.classList.toggle('active', el.id === `page-${page}`));
-  document.querySelectorAll('.nav-item[data-page]').forEach(el => el.classList.toggle('active', el.dataset.page === page));
-  const labels = { home: 'ГЛАВНАЯ', versions: 'ВЕРСИИ', mods: 'МОДЫ И СБОРКИ', skins: 'СКИНЫ', settings: 'НАСТРОЙКИ' };
-  $('page-label').textContent = labels[page] || 'ГЛАВНАЯ';
+function renderVersions(filter = "") {
+  const select = $("version");
+  const old = select.value;
+  select.innerHTML = "";
+  const matches = versions.filter(v => v.id.toLowerCase().includes(filter.toLowerCase()));
+  for (const v of matches) {
+    const option = document.createElement("option");
+    option.value = v.id; option.textContent = `${v.id} · ${v.type === "release" ? "релиз" : "снапшот"}`;
+    select.appendChild(option);
+  }
+  if ([...select.options].some(o => o.value === old)) select.value = old;
 }
-
-document.querySelectorAll('.nav-item[data-page]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
-document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.go)));
-
-async function loadSettings() {
-  settings = await window.flux.readSettings();
-  $('memory-input').value = settings.memory;
-  $('directory-input').value = settings.gameDirectory;
-  $('resolution-input').value = settings.resolution;
-  $('version-select').value = settings.selectedVersion;
-  $('selected-version-label').textContent = settings.selectedVersion;
-}
-
 async function loadVersions() {
-  const select = $('version-select');
-  $('version-status').textContent = 'Загрузка официального списка версий...';
-  $('refresh-versions').textContent = 'Загрузка...';
   try {
-    versionData = await window.flux.listVersions();
-    select.innerHTML = '';
-    for (const version of versionData.versions) {
-      const option = document.createElement('option');
-      option.value = version.id;
-      option.textContent = version.id;
-      select.appendChild(option);
-    }
-    const selected = settings?.selectedVersion;
-    if (selected && [...select.options].some(o => o.value === selected)) select.value = selected;
-    else if (versionData.latest?.release) select.value = versionData.latest.release;
-    $('selected-version-label').textContent = select.value;
-    $('version-status').textContent = `Получено ${versionData.versions.length} последних релизов. Источник: Mojang.`;
-  } catch (error) {
-    $('version-status').textContent = `Не удалось загрузить список: ${error.message}`;
-    toast('Не удалось получить список версий');
-  } finally {
-    $('refresh-versions').textContent = '↻ Обновить';
+    $("state").textContent = "ЗАГРУЗКА СПИСКА";
+    versions = await window.flux.listVersions();
+    renderVersions();
+    $("state").textContent = "ГОТОВО";
+    log(`Получено версий: ${versions.length}`);
+  } catch (e) {
+    $("state").textContent = "ОШИБКА";
+    log(`Не удалось получить список версий: ${e.message || e}`);
   }
 }
-
-$('version-select').addEventListener('change', () => $('selected-version-label').textContent = $('version-select').value);
-$('refresh-versions').addEventListener('click', loadVersions);
-$('save-version').addEventListener('click', async () => {
-  settings = await window.flux.saveSettings({ ...settings, selectedVersion: $('version-select').value });
-  $('selected-version-label').textContent = settings.selectedVersion;
-  toast('Версия сохранена');
-});
-$('save-settings').addEventListener('click', async () => {
-  settings = await window.flux.saveSettings({
-    ...settings,
-    memory: $('memory-input').value,
-    gameDirectory: $('directory-input').value,
-    resolution: $('resolution-input').value
-  });
-  $('settings-status').textContent = 'Настройки успешно сохранены.';
-  toast('Настройки сохранены');
-});
-$('play-button').addEventListener('click', () => toast('Запуск Minecraft будет добавлен на этапе 2'));
-$('skin-info').addEventListener('click', () => toast('Скины подключим после Microsoft-авторизации'));
-
-(async function init() {
-  try {
-    await loadSettings();
-    await loadVersions();
-  } catch (error) {
-    toast(`Ошибка запуска: ${error.message}`);
+$("search").addEventListener("input", e => renderVersions(e.target.value));
+$("login").addEventListener("click", async () => {
+  $("login").disabled = true; $("state").textContent = "АВТОРИЗАЦИЯ";
+  log("Запрос входа Microsoft. Следуй инструкциям в открывшемся окне/браузере.");
+  const result = await window.flux.login();
+  if (result.ok) {
+    logged = true; $("account").textContent = `Аккаунт: ${result.name}`;
+    $("login").textContent = "Аккаунт подключён"; $("play").disabled = false;
+    $("state").textContent = "АККАУНТ ПОДКЛЮЧЁН";
+  } else {
+    log(`Ошибка входа: ${result.error}`);
+    $("state").textContent = "ОШИБКА ВХОДА";
+    $("login").disabled = false;
   }
-})();
+});
+$("play").addEventListener("click", async () => {
+  if (!logged) return;
+  const [width, height] = $("resolution").value.split("x").map(Number);
+  $("play").disabled = true; $("state").textContent = "ЗАПУСК";
+  log(`Запуск ${$("version").value}...`);
+  const result = await window.flux.launch({version:$("version").value, ram:$("ram").value, width, height});
+  if (!result.ok) { log(result.error); $("state").textContent = "ОШИБКА"; }
+  else { log("Команда запуска передана. Смотри сообщения выше."); $("state").textContent = "ЗАПУСКАЕТСЯ"; }
+  $("play").disabled = false;
+});
+$("official").addEventListener("click", () => window.flux.openOfficial());
+window.flux.onLog(log);
+window.flux.onProgress(p => {
+  if (p && typeof p === "object") log(`Загрузка: ${JSON.stringify(p)}`);
+});
+loadVersions();

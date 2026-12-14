@@ -1,104 +1,28 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FluxLauncher</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FluxLauncher</title><link rel="stylesheet" href="launcher.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">F</div>
-        <div><strong>FLUX</strong><span>LAUNCHER</span></div>
+<div class="app">
+  <header><div class="brand"><div class="logo">F</div><div><h1>FluxLauncher</h1><p>MINECRAFT JAVA EDITION</p></div></div><div id="account" class="account">Не авторизован</div></header>
+  <main>
+    <section class="hero"><div class="eyebrow">ТВОЯ ИГРА. ТВОИ ПРАВИЛА.</div><h2>Запускай Minecraft.</h2><p>Выбери версию, войди через Microsoft и нажми «Играть». Файлы выбранной версии загрузятся автоматически при первом запуске.</p></section>
+    <section class="panel">
+      <div class="section-title"><span>01</span><div><h3>Версия игры</h3><p>Релизы и снапшоты из официального списка Mojang</p></div></div>
+      <div class="version-row"><input id="search" placeholder="Поиск версии, например 1.20.1"><select id="version"></select></div>
+      <div class="section-title second"><span>02</span><div><h3>Настройки</h3><p>Память и размер окна</p></div></div>
+      <div class="settings">
+        <label>Оперативная память<select id="ram"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>12</option><option>16</option></select><small>ГБ, не выделяй больше половины доступной памяти</small></label>
+        <label>Разрешение<select id="resolution"><option value="1280x720" selected>1280 × 720</option><option value="1600x900">1600 × 900</option><option value="1920x1080">1920 × 1080</option></select></label>
       </div>
-      <div class="nav-label">МЕНЮ</div>
-      <button class="nav-item active" data-page="home"><span>◈</span> Главная</button>
-      <button class="nav-item" data-page="versions"><span>▦</span> Версии</button>
-      <button class="nav-item" data-page="mods"><span>✣</span> Моды и сборки</button>
-      <button class="nav-item" data-page="skins"><span>▧</span> Скины</button>
-      <div class="sidebar-bottom">
-        <button class="nav-item" data-page="settings"><span>⚙</span> Настройки</button>
-        <div class="account-card">
-          <div class="avatar">?</div>
-          <div class="account-copy"><strong>Не авторизован</strong><span>Microsoft аккаунт</span></div>
-          <span class="status-dot"></span>
-        </div>
-        <div class="sidebar-foot">FLUXLAUNCHER <span>v0.1.0</span></div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div class="breadcrumb">FLUXLAUNCHER <span>/</span> <b id="page-label">ГЛАВНАЯ</b></div>
-        <div class="top-actions"><span class="online-dot"></span><span>Система готова</span></div>
-      </header>
-
-      <section class="page active" id="page-home">
-        <div class="hero">
-          <div class="hero-content">
-            <div class="eyebrow"><span class="eyebrow-line"></span> ТВОЙ MINECRAFT. ТВОИ ПРАВИЛА.</div>
-            <h1>Время<br><em>играть.</em></h1>
-            <p>Всё необходимое для твоего Minecraft<br>в одном месте.</p>
-            <div class="hero-actions">
-              <button class="primary-btn" id="play-button"><span>▶</span> Играть</button>
-              <button class="secondary-btn" data-go="versions">Выбрать версию <span>↗</span></button>
-            </div>
-          </div>
-          <div class="hero-art">
-            <div class="orb orb-one"></div><div class="orb orb-two"></div>
-            <div class="cube-wrap"><div class="cube"><div class="cube-top"></div><div class="cube-front"></div><div class="cube-side"></div></div></div>
-            <div class="art-caption">BUILD YOUR<br><b>OWN WORLD</b></div>
-            <div class="art-index">01 <span>/</span> 04</div>
-          </div>
-          <div class="hero-glow"></div>
-        </div>
-
-        <div class="section-heading"><div><div class="eyebrow">БЫСТРЫЙ ДОСТУП</div><h2>Твоя игра</h2></div><span class="muted">УПРАВЛЯЙ СВОИМ MINECRAFT</span></div>
-        <div class="quick-grid">
-          <button class="quick-card" data-go="versions"><span class="quick-icon purple">▦</span><strong>Версии игры</strong><small>Выбирай нужную версию Minecraft</small><span class="card-arrow">↗</span></button>
-          <button class="quick-card" data-go="mods"><span class="quick-icon blue">✣</span><strong>Моды и сборки</strong><small>Подготовка поддержки модификаций</small><span class="card-arrow">↗</span></button>
-          <button class="quick-card" data-go="skins"><span class="quick-icon pink">▧</span><strong>Скины</strong><small>Управление внешним видом персонажа</small><span class="card-arrow">↗</span></button>
-        </div>
-        <div class="notice"><span class="notice-icon">i</span><div><strong>FluxLauncher только начинается</strong><p>Это первая версия интерфейса. Установка игры и вход через Microsoft будут подключены на следующих этапах.</p></div></div>
-      </section>
-
-      <section class="page" id="page-versions">
-        <div class="page-title"><div class="eyebrow">КОНФИГУРАЦИЯ ИГРЫ</div><h1>Версии <em>Minecraft</em></h1><p>Выбери релиз, с которого хочешь начать.</p></div>
-        <div class="panel version-panel">
-          <div class="panel-head"><div><strong>Доступные релизы</strong><small>Официальный список версий Mojang</small></div><button class="text-btn" id="refresh-versions">↻ Обновить</button></div>
-          <div class="version-current"><div class="version-icon">▣</div><div><small>ВЫБРАННАЯ ВЕРСИЯ</small><strong id="selected-version-label">Загрузка...</strong></div><span class="pill">RELEASE</span></div>
-          <label class="field-label" for="version-select">Версия Minecraft</label>
-          <select id="version-select"><option>Загрузка списка...</option></select>
-          <div class="helper-text" id="version-status">Подключение к официальному манифесту Mojang...</div>
-          <button class="primary-btn save-version" id="save-version">Сохранить выбор</button>
-        </div>
-      </section>
-
-      <section class="page" id="page-mods">
-        <div class="page-title"><div class="eyebrow">РАСШИРЯЙ ВОЗМОЖНОСТИ</div><h1>Моды и <em>сборки</em></h1><p>Настраивай Minecraft под себя.</p></div>
-        <div class="empty-state"><div class="empty-symbol">✣</div><h2>Моддинг скоро появится</h2><p>Здесь появятся профили, загрузка модов и поддержка загрузчиков Fabric, Forge и NeoForge.</p><span class="pill">В ПЛАНАХ</span></div>
-      </section>
-
-      <section class="page" id="page-skins">
-        <div class="page-title"><div class="eyebrow">ТВОЙ ПЕРСОНАЖ</div><h1>Скины <em>Minecraft</em></h1><p>Управление внешним видом персонажа.</p></div>
-        <div class="empty-state"><div class="skin-placeholder">?</div><h2>Твой персонаж появится здесь</h2><p>После подключения Microsoft-аккаунта добавим просмотр и управление скинами.</p><button class="secondary-btn" id="skin-info">Как это будет работать</button></div>
-      </section>
-
-      <section class="page" id="page-settings">
-        <div class="page-title"><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h1>Настройки</h1><p>Настрой FluxLauncher под свой компьютер.</p></div>
-        <div class="panel settings-panel">
-          <div class="setting-row"><div><strong>Оперативная память</strong><small>Максимальный объём RAM для Minecraft</small></div><div class="setting-control"><input id="memory-input" type="number" min="1024" max="32768" step="512"><span>МБ</span></div></div>
-          <div class="setting-row"><div><strong>Папка игры</strong><small>Место хранения файлов Minecraft</small></div><input class="path-input" id="directory-input" type="text"></div>
-          <div class="setting-row"><div><strong>Разрешение окна</strong><small>Размер окна игры</small></div><select id="resolution-input"><option>1280x720</option><option>1600x900</option><option>1920x1080</option><option>2560x1440</option></select></div>
-          <button class="primary-btn" id="save-settings">Сохранить настройки</button>
-          <div class="helper-text" id="settings-status"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-  <div class="toast" id="toast"></div>
-  <script src="renderer.js"></script>
-</body>
-</html>
+      <div class="actions"><button id="login" class="secondary">Войти через Microsoft</button><button id="play" class="primary" disabled>▶ ИГРАТЬ</button></div>
+      <div class="notice">Для запуска нужна учётная запись Microsoft с приобретённой Minecraft: Java Edition. FluxLauncher не обходит авторизацию и не выдаёт нелицензионный доступ.</div>
+    </section>
+    <section class="console"><div class="console-head"><span>ЖУРНАЛ ЗАПУСКА</span><span id="state">ОЖИДАНИЕ</span></div><div id="logs">FluxLauncher готов. Выбери версию и войди в аккаунт.</div></section>
+  </main>
+  <footer><button id="official" class="link">Официальный сайт Minecraft ↗</button><span>FluxLauncher 0.2.0</span></footer>
+</div>
+<script src="renderer.js"></script>
+</body></html>
